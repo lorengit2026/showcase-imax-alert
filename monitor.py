@@ -123,7 +123,8 @@ if new_dates:
     for date in new_dates:
         times = sorted(p["time"] for p in current[date])
         messages.append(
-            f"\n📅 {date}\nHorarios: {', '.join(times)}"
+            display_date = "-".join(reversed(date.split("-")))
+            f"\n📅 {display_date}\nHorarios: {', '.join(times)}"
         )
 
 if new_performances:
@@ -132,7 +133,8 @@ if new_performances:
     for date, performances in sorted(new_performances.items()):
         times = sorted(p["time"] for p in performances)
         messages.append(
-            f"\n📅 {date}\nNuevos horarios: {', '.join(times)}"
+            display_date = "-".join(reversed(date.split("-")))
+            f"\n📅 {display_date}\nNuevos horarios: {', '.join(times)}"
         )
 
 if messages:
@@ -144,7 +146,8 @@ if messages:
 
     messages.append("\n\n🍿 FUNCIONES PUBLICADAS")
     for date, time in upcoming[:5]:
-        messages.append(f"• {date} — {time}")
+        display_date = "-".join(reversed(date.split("-")))
+        messages.append(f"• {display_date} — {time}")
 
     messages.append(
         "\nFuente: Showcase IMAX Norcenter\n"
