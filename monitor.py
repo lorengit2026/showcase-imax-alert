@@ -114,6 +114,7 @@ if not first_run:
             if additions:
                 new_performances[date] = additions
 
+
 # 4. Preparar notificación
 messages = []
 
@@ -121,21 +122,21 @@ if new_dates:
     messages.append("🆕 NUEVAS FECHAS IMAX")
 
     for date in new_dates:
-    times = sorted(p["time"] for p in current[date])
-    display_date = "-".join(reversed(date.split("-")))
-    messages.append(
-        f"\n📅 {display_date}\nHorarios: {', '.join(times)}"
-    )
+        times = sorted(p["time"] for p in current[date])
+        display_date = "-".join(reversed(date.split("-")))
+        messages.append(
+            f"\n📅 {display_date}\nHorarios: {', '.join(times)}"
+        )
 
 if new_performances:
     messages.append("\n🎬 NUEVAS FUNCIONES IMAX")
 
-  for date, performances in sorted(new_performances.items()):
-    times = sorted(p["time"] for p in performances)
-    display_date = "-".join(reversed(date.split("-")))
-    messages.append(
-        f"\n📅 {display_date}\nNuevos horarios: {', '.join(times)}"
-    )
+    for date, performances in sorted(new_performances.items()):
+        times = sorted(p["time"] for p in performances)
+        display_date = "-".join(reversed(date.split("-")))
+        messages.append(
+            f"\n📅 {display_date}\nNuevos horarios: {', '.join(times)}"
+        )
 
 if messages:
     upcoming = []
