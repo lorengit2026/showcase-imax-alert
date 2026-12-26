@@ -1,0 +1,46 @@
+
+name: Telegram connection test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  send-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Send Telegram test message
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python - <<'PY'
+          import os
+          import json
+          import urllib.request
+
+          token = os.environ["TELEGRAM_BOT_TOKEN"]
+          chat_id = os.environ["TELEGRAM_CHAT_ID"]
+
+          url = f"https://api.telegram.org/bot{token}/sendMessage"
+
+          payload = {
+              "chat_id": chat_id,
+              "text": "🎬 ¡Conexión exitosa!\n\nGitHub ya puede comunicarse con tu bot de Telegram.\n\nPróximo objetivo: monitorear las fechas IMAX de Showcase."
+          }
+
+          data = json.dumps(payload).encode("utf-8")
+          request = urllib.request.Request(
+              url,
+              data=data,
+              headers={"Content-Type": "application/json"}
+          )
+
+          with urllib.request.urlopen(request) as response:
+              result = json.loads(response.read())
+
+          if result.get("ok"):
+              print("¡Mensaje enviado correctamente!")
+          else:
+              raise Exception("Telegram no confirmó el envío.")
+          PY
