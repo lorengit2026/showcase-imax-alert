@@ -98,7 +98,7 @@ known_dates = set(state["seen_dates"])
 known_performances = state["seen_performance_ids"]
 
 # 3. Detectar incorporaciones
-new_dates = sorted(set(current) - known_dates)
+new_dates = [] if first_run else sorted(set(current) - known_dates)
 new_performances = {}
 
 if not first_run:
