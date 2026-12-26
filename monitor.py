@@ -121,21 +121,21 @@ if new_dates:
     messages.append("🆕 NUEVAS FECHAS IMAX")
 
     for date in new_dates:
-        times = sorted(p["time"] for p in current[date])
-        messages.append(
-            display_date = "-".join(reversed(date.split("-")))
-            f"\n📅 {display_date}\nHorarios: {', '.join(times)}"
-        )
+    times = sorted(p["time"] for p in current[date])
+    display_date = "-".join(reversed(date.split("-")))
+    messages.append(
+        f"\n📅 {display_date}\nHorarios: {', '.join(times)}"
+    )
 
 if new_performances:
     messages.append("\n🎬 NUEVAS FUNCIONES IMAX")
 
-    for date, performances in sorted(new_performances.items()):
-        times = sorted(p["time"] for p in performances)
-        messages.append(
-            display_date = "-".join(reversed(date.split("-")))
-            f"\n📅 {display_date}\nNuevos horarios: {', '.join(times)}"
-        )
+  for date, performances in sorted(new_performances.items()):
+    times = sorted(p["time"] for p in performances)
+    display_date = "-".join(reversed(date.split("-")))
+    messages.append(
+        f"\n📅 {display_date}\nNuevos horarios: {', '.join(times)}"
+    )
 
 if messages:
     upcoming = []
